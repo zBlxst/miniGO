@@ -1,0 +1,1 @@
+echo -e "----- test.go -> test.s -----" && ./pgoc --debug ../tests/tes/test.go && echo -e "----- test.s -> test -----" && gcc -no-pie ../tests/tes/test.s -o ../tests/tes/test && echo -e "----- Execution -----" && ../tests/tes/test && echo -e ""

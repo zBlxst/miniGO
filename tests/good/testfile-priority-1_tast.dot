@@ -1,0 +1,216 @@
+digraph ast {
+node [shape=plaintext];
+root [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >*</b></td></tr></table>>]
+TDstruct_1 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TDstruct</b></td></tr><tr ><td colspan = '1'>s_name = "T"</td></tr><tr ><td port='s_fields'>s_fields</td></tr></table>>]
+root -> TDstruct_1
+sfield_2 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "b"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+TDstruct_1:s_fields -> sfield_2
+Tbool_3 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tbool</b></td></tr></table>>]
+sfield_2:f_typ -> Tbool_3
+sfield_4 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+TDstruct_1:s_fields -> sfield_4
+Tptr_5 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_4:f_typ -> Tptr_5
+Tint_6 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_5:typ -> Tint_6
+sfield_7 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+TDstruct_1:s_fields -> sfield_7
+Tint_8 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_7:f_typ -> Tint_8
+TDfunction_9 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '3'><b >TDfunction</b></td></tr><tr ><td colspan = '3'>fn_name = "main"</td></tr><tr ><td port='fn_params'>fn_params</td><td port='fn_typ'>fn_typ</td><td port='expr'>expr</td></tr></table>>]
+root -> TDfunction_9
+TEblock_10 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEblock</b></td></tr><tr ><td port='expr_list'>expr_list</td></tr></table>>]
+TDfunction_9:expr -> TEblock_10
+TEvars_11 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEvars</b></td></tr><tr ><td port='var_list'>var_list</td></tr></table>>]
+TEblock_10:expr_list -> TEvars_11
+var_12 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >var</b></td></tr><tr ><td colspan = '1'>v_name = "t"</td></tr><tr ><td colspan = '1'>v_id = "2"</td></tr><tr ><td colspan = '1'>v_used = "true"</td></tr><tr ><td colspan = '1'>v_addr = "false"</td></tr><tr ><td port='v_typ'>v_typ</td></tr></table>>]
+TEvars_11:var_list -> var_12
+Tptr_13 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+var_12:v_typ -> Tptr_13
+Tstruct_14 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tstruct</b></td></tr><tr ><td colspan = '1'>s_name = "T"</td></tr><tr ><td port='s_fields'>s_fields</td></tr></table>>]
+Tptr_13:typ -> Tstruct_14
+sfield_15 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "b"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_14:s_fields -> sfield_15
+Tbool_16 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tbool</b></td></tr></table>>]
+sfield_15:f_typ -> Tbool_16
+sfield_17 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_14:s_fields -> sfield_17
+Tptr_18 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_17:f_typ -> Tptr_18
+Tint_19 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_18:typ -> Tint_19
+sfield_20 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_14:s_fields -> sfield_20
+Tint_21 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_20:f_typ -> Tint_21
+TEassign_22 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '2'><b >TEassign</b></td></tr><tr ><td port='expr_list_left'>expr_list_left</td><td port='expr_list_right'>expr_list_right</td></tr></table>>]
+TEblock_10:expr_list -> TEassign_22
+TEdot_23 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '2'><b >TEdot</b></td></tr><tr ><td port='expr'>expr</td><td port='field'>field</td></tr></table>>]
+TEassign_22:expr_list_left -> TEdot_23
+TEunop_24 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "*"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEdot_23:expr -> TEunop_24
+TEident_25 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEident</b></td></tr><tr ><td port='var'>var</td></tr></table>>]
+TEunop_24:pexpr -> TEident_25
+var_26 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >var</b></td></tr><tr ><td colspan = '1'>v_name = "t"</td></tr><tr ><td colspan = '1'>v_id = "2"</td></tr><tr ><td colspan = '1'>v_used = "true"</td></tr><tr ><td colspan = '1'>v_addr = "false"</td></tr><tr ><td port='v_typ'>v_typ</td></tr></table>>]
+TEident_25:var -> var_26
+Tptr_27 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+var_26:v_typ -> Tptr_27
+Tstruct_28 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tstruct</b></td></tr><tr ><td colspan = '1'>s_name = "T"</td></tr><tr ><td port='s_fields'>s_fields</td></tr></table>>]
+Tptr_27:typ -> Tstruct_28
+sfield_29 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "b"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_28:s_fields -> sfield_29
+Tbool_30 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tbool</b></td></tr></table>>]
+sfield_29:f_typ -> Tbool_30
+sfield_31 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_28:s_fields -> sfield_31
+Tptr_32 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_31:f_typ -> Tptr_32
+Tint_33 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_32:typ -> Tint_33
+sfield_34 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_28:s_fields -> sfield_34
+Tint_35 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_34:f_typ -> Tint_35
+sfield_36 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+TEdot_23:field -> sfield_36
+Tptr_37 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_36:f_typ -> Tptr_37
+Tint_38 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_37:typ -> Tint_38
+TEunop_39 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "&amp;"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEassign_22:expr_list_right -> TEunop_39
+TEdot_40 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '2'><b >TEdot</b></td></tr><tr ><td port='expr'>expr</td><td port='field'>field</td></tr></table>>]
+TEunop_39:pexpr -> TEdot_40
+TEunop_41 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "*"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEdot_40:expr -> TEunop_41
+TEident_42 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEident</b></td></tr><tr ><td port='var'>var</td></tr></table>>]
+TEunop_41:pexpr -> TEident_42
+var_43 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >var</b></td></tr><tr ><td colspan = '1'>v_name = "t"</td></tr><tr ><td colspan = '1'>v_id = "2"</td></tr><tr ><td colspan = '1'>v_used = "true"</td></tr><tr ><td colspan = '1'>v_addr = "false"</td></tr><tr ><td port='v_typ'>v_typ</td></tr></table>>]
+TEident_42:var -> var_43
+Tptr_44 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+var_43:v_typ -> Tptr_44
+Tstruct_45 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tstruct</b></td></tr><tr ><td colspan = '1'>s_name = "T"</td></tr><tr ><td port='s_fields'>s_fields</td></tr></table>>]
+Tptr_44:typ -> Tstruct_45
+sfield_46 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "b"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_45:s_fields -> sfield_46
+Tbool_47 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tbool</b></td></tr></table>>]
+sfield_46:f_typ -> Tbool_47
+sfield_48 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_45:s_fields -> sfield_48
+Tptr_49 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_48:f_typ -> Tptr_49
+Tint_50 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_49:typ -> Tint_50
+sfield_51 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_45:s_fields -> sfield_51
+Tint_52 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_51:f_typ -> Tint_52
+sfield_53 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+TEdot_40:field -> sfield_53
+Tint_54 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_53:f_typ -> Tint_54
+TEprint_55 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEprint</b></td></tr><tr ><td port='expr_list'>expr_list</td></tr></table>>]
+TEblock_10:expr_list -> TEprint_55
+TEunop_56 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "-"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEprint_55:expr_list -> TEunop_56
+TEdot_57 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '2'><b >TEdot</b></td></tr><tr ><td port='expr'>expr</td><td port='field'>field</td></tr></table>>]
+TEunop_56:pexpr -> TEdot_57
+TEunop_58 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "*"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEdot_57:expr -> TEunop_58
+TEident_59 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEident</b></td></tr><tr ><td port='var'>var</td></tr></table>>]
+TEunop_58:pexpr -> TEident_59
+var_60 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >var</b></td></tr><tr ><td colspan = '1'>v_name = "t"</td></tr><tr ><td colspan = '1'>v_id = "2"</td></tr><tr ><td colspan = '1'>v_used = "true"</td></tr><tr ><td colspan = '1'>v_addr = "false"</td></tr><tr ><td port='v_typ'>v_typ</td></tr></table>>]
+TEident_59:var -> var_60
+Tptr_61 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+var_60:v_typ -> Tptr_61
+Tstruct_62 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tstruct</b></td></tr><tr ><td colspan = '1'>s_name = "T"</td></tr><tr ><td port='s_fields'>s_fields</td></tr></table>>]
+Tptr_61:typ -> Tstruct_62
+sfield_63 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "b"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_62:s_fields -> sfield_63
+Tbool_64 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tbool</b></td></tr></table>>]
+sfield_63:f_typ -> Tbool_64
+sfield_65 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_62:s_fields -> sfield_65
+Tptr_66 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_65:f_typ -> Tptr_66
+Tint_67 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_66:typ -> Tint_67
+sfield_68 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_62:s_fields -> sfield_68
+Tint_69 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_68:f_typ -> Tint_69
+sfield_70 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+TEdot_57:field -> sfield_70
+Tint_71 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_70:f_typ -> Tint_71
+TEprint_72 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEprint</b></td></tr><tr ><td port='expr_list'>expr_list</td></tr></table>>]
+TEblock_10:expr_list -> TEprint_72
+TEunop_73 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "!"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEprint_72:expr_list -> TEunop_73
+TEdot_74 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '2'><b >TEdot</b></td></tr><tr ><td port='expr'>expr</td><td port='field'>field</td></tr></table>>]
+TEunop_73:pexpr -> TEdot_74
+TEunop_75 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "*"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEdot_74:expr -> TEunop_75
+TEident_76 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEident</b></td></tr><tr ><td port='var'>var</td></tr></table>>]
+TEunop_75:pexpr -> TEident_76
+var_77 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >var</b></td></tr><tr ><td colspan = '1'>v_name = "t"</td></tr><tr ><td colspan = '1'>v_id = "2"</td></tr><tr ><td colspan = '1'>v_used = "true"</td></tr><tr ><td colspan = '1'>v_addr = "false"</td></tr><tr ><td port='v_typ'>v_typ</td></tr></table>>]
+TEident_76:var -> var_77
+Tptr_78 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+var_77:v_typ -> Tptr_78
+Tstruct_79 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tstruct</b></td></tr><tr ><td colspan = '1'>s_name = "T"</td></tr><tr ><td port='s_fields'>s_fields</td></tr></table>>]
+Tptr_78:typ -> Tstruct_79
+sfield_80 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "b"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_79:s_fields -> sfield_80
+Tbool_81 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tbool</b></td></tr></table>>]
+sfield_80:f_typ -> Tbool_81
+sfield_82 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_79:s_fields -> sfield_82
+Tptr_83 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_82:f_typ -> Tptr_83
+Tint_84 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_83:typ -> Tint_84
+sfield_85 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_79:s_fields -> sfield_85
+Tint_86 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_85:f_typ -> Tint_86
+sfield_87 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "b"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+TEdot_74:field -> sfield_87
+Tbool_88 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tbool</b></td></tr></table>>]
+sfield_87:f_typ -> Tbool_88
+TEprint_89 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEprint</b></td></tr><tr ><td port='expr_list'>expr_list</td></tr></table>>]
+TEblock_10:expr_list -> TEprint_89
+TEunop_90 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "*"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEprint_89:expr_list -> TEunop_90
+TEdot_91 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '2'><b >TEdot</b></td></tr><tr ><td port='expr'>expr</td><td port='field'>field</td></tr></table>>]
+TEunop_90:pexpr -> TEdot_91
+TEunop_92 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEunop</b></td></tr><tr ><td colspan = '1'>unop = "*"</td></tr><tr ><td port='pexpr'>pexpr</td></tr></table>>]
+TEdot_91:expr -> TEunop_92
+TEident_93 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >TEident</b></td></tr><tr ><td port='var'>var</td></tr></table>>]
+TEunop_92:pexpr -> TEident_93
+var_94 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >var</b></td></tr><tr ><td colspan = '1'>v_name = "t"</td></tr><tr ><td colspan = '1'>v_id = "2"</td></tr><tr ><td colspan = '1'>v_used = "true"</td></tr><tr ><td colspan = '1'>v_addr = "false"</td></tr><tr ><td port='v_typ'>v_typ</td></tr></table>>]
+TEident_93:var -> var_94
+Tptr_95 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+var_94:v_typ -> Tptr_95
+Tstruct_96 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tstruct</b></td></tr><tr ><td colspan = '1'>s_name = "T"</td></tr><tr ><td port='s_fields'>s_fields</td></tr></table>>]
+Tptr_95:typ -> Tstruct_96
+sfield_97 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "b"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_96:s_fields -> sfield_97
+Tbool_98 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tbool</b></td></tr></table>>]
+sfield_97:f_typ -> Tbool_98
+sfield_99 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_96:s_fields -> sfield_99
+Tptr_100 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_99:f_typ -> Tptr_100
+Tint_101 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_100:typ -> Tint_101
+sfield_102 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "a"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+Tstruct_96:s_fields -> sfield_102
+Tint_103 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+sfield_102:f_typ -> Tint_103
+sfield_104 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >sfield</b></td></tr><tr ><td colspan = '1'>f_name = "p"</td></tr><tr ><td colspan = '1'>f_ofs = "0"</td></tr><tr ><td port='f_typ'>f_typ</td></tr></table>>]
+TEdot_91:field -> sfield_104
+Tptr_105 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tptr</b></td></tr><tr ><td port='typ'>typ</td></tr></table>>]
+sfield_104:f_typ -> Tptr_105
+Tint_106 [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr ><td colspan = '1'><b >Tint</b></td></tr></table>>]
+Tptr_105:typ -> Tint_106
+}
